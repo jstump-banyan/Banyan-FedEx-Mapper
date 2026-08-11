@@ -1,0 +1,41 @@
+# How to build FedEx Load Import Mapper.exe
+# ==========================================
+# Run these commands once from your project folder.
+# Only needs to be re-run when code changes.
+
+# Step 1 — Install PyInstaller (one time only)
+# --------------------------------------------
+C:\Users\zmaxey\AppData\Local\Programs\Python\Python313\python.exe -m pip install pyinstaller
+
+# Step 2 — Build the exe
+# ----------------------
+# Run this from your project folder (where app.py lives):
+
+C:\Users\zmaxey\AppData\Local\Programs\Python\Python313\python.exe -m PyInstaller ^
+    --onefile ^
+    --windowed ^
+    --name "FedEx Load Import Mapper" ^
+    --add-data "mappers;mappers" ^
+    --add-data "utils;utils" ^
+    app.py
+
+# --onefile    = single .exe file, no folder of dependencies
+# --windowed   = no black console window behind the UI
+# --name       = what the .exe will be called
+# --add-data   = bundles the mappers and utils folders into the exe
+
+# Step 3 — Find your exe
+# ----------------------
+# PyInstaller puts it here:
+#   dist\FedEx Load Import Mapper.exe
+#
+# Copy that file to:
+#   C:\Users\zmaxey\Banyan Technology\Banyan Public - Documents\
+#       Parcel Audit\Load Import Converters\FedEx Load Import Mapper.exe
+#
+# The FedEx Raw Files and FedEx Converted folders should already be
+# in that same directory. The exe will find them automatically.
+
+# Note: The build takes ~30-60 seconds. Antivirus may flag the first run
+# — this is normal for PyInstaller exes. You may need to click
+# "Run anyway" in Windows Defender SmartScreen.
